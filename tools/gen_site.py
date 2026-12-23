@@ -22,6 +22,8 @@ import lang  # noqa: E402
 GH = "https://github.com/ChristopheCruz/CPC-SEQ-16"
 REL = GH + "/releases/latest"
 RAW = GH + "/raw/main/build/"
+MIDI = {"en": "https://cpc-midi.slr-ai.com/", "fr": "https://cpc-midi.slr-ai.com/fr/",
+        "es": "https://cpc-midi.slr-ai.com/es/"}      # le site du projet voisin
 PAGES = {   # langue : (accueil, manuel, préfixe des chemins)
     "en": ("docs/index.html", "docs/manual.html", ""),
     "fr": ("docs/fr/index.html", "docs/fr/manuel.html", "../"),
@@ -146,6 +148,12 @@ T["fr"] = dict(
     gotek="Copie <code>seq16-fr.dsk</code> sur la clé USB d'un lecteur Gotek (firmware FlashFloppy ou HxC), puis tape <code>RUN\"SEQ16</code> sur le CPC. L'outil compagnon <a href=\"#pc\">CPC DISK</a> prépare la clé USB du Gotek.",
     read_manual="Lire le manuel",
     dev_build="Lance <code>build.bat</code> (il faut Python 3) : il assemble <code>src/main.asm</code> et fabrique les disquettes des trois langues avec toutes les banques, les disquettes de motifs, les morceaux de test et la démonstration (<code>build\\seq16-demo-fr.dsk</code>). <code>tools/snapshots.py</code> refait les captures, <code>tools/gen_site.py</code> ce site.",
+    midi=dict(
+        h="Un clavier MIDI sur le CPC : CPC-MIDI",
+        text='<a href="%s"><strong>CPC-MIDI</strong></a> est le projet voisin : jouer sur la puce sonore du CPC 6128 avec un vrai clavier MIDI, par la prise imprimante. Il faut un petit module MIDI et un Pro Micro ; le programme propose 24 sons chiptune et suit la molette de hauteur.' % MIDI["fr"],
+        note="C'est un projet à part : SEQ-16 lui-même ne reçoit pas le MIDI.",
+        go="Voir le site CPC-MIDI", hear="Écouter les 24 sons",
+        alt="L'écran de chargement de CPC-MIDI : un soleil en forme de prise MIDI se couche sur un clavier de piano"),
 )
 
 T["en"] = dict(
@@ -204,6 +212,12 @@ T["en"] = dict(
     gotek="Copy <code>seq16-en.dsk</code> to the USB stick of a Gotek drive (FlashFloppy or HxC firmware), then type <code>RUN\"SEQ16</code> on the CPC. The companion tool <a href=\"#pc\">CPC DISK</a> prepares the Gotek's USB stick.",
     read_manual="Read the manual",
     dev_build="Run <code>build.bat</code> (Python 3 is needed): it assembles <code>src/main.asm</code> and builds the disks in all three languages with every bank, the pattern disks, the test songs and the demo (<code>build\\seq16-demo-fr.dsk</code>). <code>tools/snapshots.py</code> redoes the screenshots, <code>tools/gen_site.py</code> this website.",
+    midi=dict(
+        h="A MIDI keyboard on the CPC: CPC-MIDI",
+        text='<a href="%s"><strong>CPC-MIDI</strong></a> is the sister project: play the CPC 6128\'s sound chip from a real MIDI keyboard, through the printer port. It takes a small MIDI module and a Pro Micro; the program has 24 chiptune sounds and follows the pitch wheel.' % MIDI["en"],
+        note="It is a separate project: SEQ-16 itself does not receive MIDI.",
+        go="Visit the CPC-MIDI site", hear="Hear the 24 sounds",
+        alt="The CPC-MIDI loading screen: a sun shaped like a MIDI socket sets over a piano keyboard"),
 )
 
 T["es"] = dict(
@@ -262,6 +276,12 @@ T["es"] = dict(
     gotek="Copia <code>seq16-es.dsk</code> en la memoria USB de una disquetera Gotek (firmware FlashFloppy o HxC) y escribe <code>RUN\"SEQ16</code> en el CPC. La herramienta compañera <a href=\"#pc\">CPC DISK</a> prepara la memoria USB del Gotek.",
     read_manual="Leer el manual",
     dev_build="Lanza <code>build.bat</code> (hace falta Python 3): ensambla <code>src/main.asm</code> y fabrica los discos de los tres idiomas con todos los bancos, los discos de patrones, los temas de prueba y la demostración (<code>build\\seq16-demo-fr.dsk</code>). <code>tools/snapshots.py</code> rehace las capturas, <code>tools/gen_site.py</code> esta web.",
+    midi=dict(
+        h="Un teclado MIDI en el CPC: CPC-MIDI",
+        text='<a href="%s"><strong>CPC-MIDI</strong></a> es el proyecto hermano: tocar el chip de sonido del CPC 6128 con un teclado MIDI de verdad, por el puerto de impresora. Hacen falta un pequeño módulo MIDI y un Pro Micro; el programa tiene 24 sonidos chiptune y sigue la rueda de tono.' % MIDI["es"],
+        note="Es un proyecto aparte: SEQ-16 no recibe MIDI.",
+        go="Ver el sitio de CPC-MIDI", hear="Escuchar los 24 sonidos",
+        alt="La pantalla de carga de CPC-MIDI: un sol con forma de conector MIDI se pone sobre un teclado de piano"),
 )
 
 
@@ -310,6 +330,15 @@ def home(path, p, man):
              "".join("<li>%s</li>\n" % x for x in t["emu"]), t["quit"], t["gotek_h"], t["gotek"], man, t["read_manual"]))
     s = re.sub(r'<section id="download".*?</section>\n+', lambda m: section("download", t["download_h"], dl),
                s, count=1, flags=re.S)
+    m = t["midi"]                          # le projet voisin, après CPC DISK
+    midi = ('<div class="split">\n<div>\n<p>%s</p>\n<p class="note">%s</p>\n<div class="actions">\n'
+            '<a class="btn" href="%s">%s<small>cpc-midi.slr-ai.com</small></a>\n'
+            '<a class="btn ghost" href="%s#sounds">%s</a>\n</div>\n</div>\n'
+            '<figure class="crt-fig"><a href="%s"><div class="crt"><img src="%sassets/img/cpc-midi.png" width="1280" height="800" '
+            'alt="%s" loading="lazy" decoding="async"></div></a></figure>\n</div>\n'
+            % (m["text"], m["note"], MIDI[L], m["go"], MIDI[L], m["hear"], MIDI[L], p, html.escape(m["alt"], quote=True)))
+    s = re.sub(r'<section id="cpc-midi".*?</section>\n+', "", s, count=1, flags=re.S)
+    s = s.replace('<section id="dev"', section("cpc-midi", m["h"], midi) + '<section id="dev"', 1)
     s = re.sub(r'<li>(Lance|Run|Lanza) <code>build\.bat</code>.*?</li>', lambda m: "<li>%s</li>" % t["dev_build"],
                s, count=1, flags=re.S)
     return s
