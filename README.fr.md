@@ -29,6 +29,8 @@ La disquette est livrée avec **13 banques d'instruments (416 sons), 8 banques d
 
 🌐 **Site, mode d'emploi et vidéo : [seq16.slr-ai.com](https://seq16.slr-ai.com/fr/)**
 
+🎹 Projet voisin : **[CPC-MIDI](https://cpc-midi.slr-ai.com/fr/)**, pour jouer sur le CPC avec un clavier MIDI
+
 <img src="snapshots/01_song.png" width="720" alt="SEQ-16 : le panneau SONG, un morceau en lecture">
 
 </div>
@@ -625,6 +627,6 @@ SEQ-16 repose sur le travail d'autres personnes. Merci à elles.
 
 <div align="center">
 
-<sub>Fait avec ♥ pour le CPC · voir aussi <a href="https://github.com/ChristopheCruz/CPC-DISK">CPC DISK</a>, l'éditeur de disquettes <code>.dsk</code></sub>
+<sub>Fait avec ♥ pour le CPC · voir aussi <a href="https://github.com/ChristopheCruz/CPC-DISK">CPC DISK</a>, l'éditeur de disquettes <code>.dsk</code>, et <a href="https://cpc-midi.slr-ai.com/fr/">CPC-MIDI</a>, pour jouer sur le CPC avec un clavier MIDI</sub>
 
 </div>

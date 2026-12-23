@@ -29,6 +29,8 @@ El disco trae **13 bancos de instrumentos (416 sonidos), 8 bancos de samples (el
 
 🌐 **Web, manual y vídeo: [seq16.slr-ai.com](https://seq16.slr-ai.com/es/)**
 
+🎹 Proyecto hermano: **[CPC-MIDI](https://cpc-midi.slr-ai.com/es/)**, para tocar el CPC con un teclado MIDI
+
 <img src="snapshots/es/01_song.png" width="720" alt="SEQ-16: el panel TEMA, un tema sonando">
 
 </div>
@@ -625,6 +627,6 @@ SEQ-16 se apoya en el trabajo de otras personas. Gracias a ellas.
 
 <div align="center">
 
-<sub>Hecho con ♥ para el CPC · ver también <a href="https://github.com/ChristopheCruz/CPC-DISK">CPC DISK</a>, el editor de discos <code>.dsk</code></sub>
+<sub>Hecho con ♥ para el CPC · ver también <a href="https://github.com/ChristopheCruz/CPC-DISK">CPC DISK</a>, el editor de discos <code>.dsk</code>, y <a href="https://cpc-midi.slr-ai.com/es/">CPC-MIDI</a>, para tocar el CPC con un teclado MIDI</sub>
 
 </div>
